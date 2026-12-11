@@ -1,0 +1,22 @@
+DOWFORGE + CLOUDFLARE R2
+
+Este Worker conserva el bucket privado. Emite una URL PUT temporal para que la APK seleccionada se cargue directamente a R2 y entrega los archivos por /download/.... La clave de carga se pide en la app y no se guarda dentro de ella.
+
+CONFIGURAR
+1. En Cloudflare > R2, crea un bucket llamado dowforge-apks.
+2. El Account ID ya está puesto en wrangler.toml a partir de la dirección del panel que compartiste.
+3. Crea un token S3 de R2 con permisos Object Read & Write solo para el bucket dowforge-apks.
+4. En esta carpeta ejecuta:
+   npm install
+   npx wrangler login
+   npx wrangler secret put R2_ACCESS_KEY_ID
+   npx wrangler secret put R2_SECRET_ACCESS_KEY
+   npx wrangler secret put UPLOAD_TOKEN
+   npm run deploy
+   En cada pregunta pega el valor correspondiente. UPLOAD_TOKEN será la contraseña que ingresarás en DOWFORGE cada vez que subas un APK.
+5. Wrangler mostrará una URL como https://dowforge-r2-upload.TU-SUBDOMINIO.workers.dev. Copia esa URL para configurar la app.
+
+Worker desplegado para este proyecto: https://dowforge-r2-upload.dowforge.workers.dev
+
+El bucket no necesita habilitar acceso público; el Worker sirve las descargas por su ruta /download/.
+La clave de carga y las claves S3 nunca deben ponerse en la APK ni en Git.

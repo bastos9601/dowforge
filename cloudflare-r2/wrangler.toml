@@ -1,0 +1,12 @@
+name = "dowforge-r2-upload"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+workers_dev = true
+
+[vars]
+R2_ACCOUNT_ID = "6b84fd02ea787f36b7fe8e80451819ad"
+R2_BUCKET_NAME = "dowforge-apks"
+
+[[r2_buckets]]
+binding = "APK_BUCKET"
+bucket_name = "dowforge-apks"

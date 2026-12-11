@@ -1,0 +1,19 @@
+DOWFORGE PARA NETLIFY
+
+Este paquete contiene la página principal y la función que redirige los códigos a Supabase.
+
+ARCHIVOS
+- public/index.html: página de inicio con buscador de códigos.
+- netlify/functions/dowforge.mjs: consulta Supabase y redirige al destino guardado.
+- netlify.toml: indica a Netlify dónde están la página y la función.
+
+PUBLICACIÓN
+1. Sube esta carpeta a un repositorio Git y conéctalo en Netlify como un sitio nuevo. La base del sitio es esta carpeta (la que contiene netlify.toml).
+2. En Site configuration > Environment variables, agrega:
+   SUPABASE_URL = https://klvlttfbdriohiilxsgq.supabase.co
+   SUPABASE_ANON_KEY = tu clave anon pública completa
+   Habilita el alcance Functions (o All scopes) y publica un nuevo deploy.
+3. Ejecuta supabase/schema.sql en Supabase SQL Editor si todavía no lo hiciste.
+4. La dirección del sitio para los enlaces cortos de esta APK es https://dowforge.netlify.app/dowforge/CODIGO.
+
+Para desplegar funciones no basta con publicar solo public/index.html mediante arrastrar y soltar. El despliegue debe incluir el directorio netlify/functions, normalmente conectando el repositorio Git en Netlify.

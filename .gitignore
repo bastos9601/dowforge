@@ -1,0 +1,32 @@
+# Gradle
+.gradle/
+.gradle-local/
+
+# Kotlin
+.kotlin/
+
+# Archivos generados
+**/build/
+
+# Android
+*.apk
+
+# Archivos comprimidos
+*.zip
+
+# Configuración local
+local.properties
+
+# Variables y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias de Node.js
+node_modules/
+
+# Archivos de Cloudflare
+.wrangler/
+
+# Archivos temporales
+*.log

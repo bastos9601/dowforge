@@ -1,0 +1,2 @@
+[functions.dowforge]
+verify_jwt = false
